@@ -4,10 +4,10 @@ title: "(Project) PCAP - a not-perfect network analyzer"
 date: "10 October 2024"
 ---
 
-I wanted to get a better grasp of how network protocols actually work, so I built a custom network analyzer in C and C++ to process pcap files and live traffic. I structured the code to keep the core packet-parsing logic completely separate from the user interface. It decodes a wide variety of protocols, starting from basics like Ethernet and IPv4 all the way up to DNS, DHCP, and HTTP. 
+I built a network analyzer in C and C++ to learn how network protocols work. It processes pcap files and live traffic, decoding protocols including Ethernet, IPv4, DNS, DHCP, and HTTP.
 
-Right now it runs through a simple command-line interface, but because the backend is isolated, it will be easy to attach a visual interface or a web app later on.
+It runs from the command line, with packet parsing kept separate from the interface.
 
 #### Related Documents
 
-You can check out the code and see how I put it together on [GitHub](https://github.com/lucianmocan/pcap-network-analyzer).
+[Source code](https://github.com/lucianmocan/pcap-network-analyzer)

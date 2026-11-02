@@ -112,7 +112,8 @@ nav {
 }
 
 .sidebar-copyright,
-.mobile-copyright {
+.mobile-copyright,
+.profile-copyright {
     margin: 0;
     flex-shrink: 0;
     font-family: var(--font-body);
@@ -372,24 +373,115 @@ a {
 
 /* ─── Profile image ──────────────────────────────────────── */
 
+.profile-portrait {
+    --portrait-width: 240px;
+    position: relative;
+}
+
 .profile-float {
     float: right;
-    width: 240px;
+    width: var(--portrait-width);
+    height: auto;
     margin: 0 0 0.5rem 2rem;
     shape-outside: url('/assets/images/about/profile.png');
     shape-image-threshold: 0.1;
     shape-margin: 1rem;
 }
 
+.profile-copyright {
+    display: none;
+}
+
+/* ─── About quotation ────────────────────────────────────── */
+
+.about-page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    .content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.about-bio {
+    display: flow-root;
+}
+
+.about-quote {
+    flex-shrink: 0;
+    margin: auto 0 0;
+    padding-top: 2.5rem;
+    color: #6b6258;
+    text-align: left;
+
+    blockquote {
+        margin: 0;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-style: italic;
+        line-height: 1.7;
+
+        p {
+            margin: 0 0 0.75rem;
+        }
+    }
+
+    figcaption {
+        font-size: 0.75rem;
+
+        cite {
+            font-style: normal;
+        }
+
+        a {
+            color: inherit;
+
+            &:hover {
+                color: var(--accent-dark);
+            }
+        }
+    }
+}
+
 /* ─── Responsive ─────────────────────────────────────────── */
 
+@media (max-width: 780px), (max-height: 700px) {
+    .profile-float {
+        margin-right: 1.25rem;
+    }
+
+    .profile-copyright {
+        display: block;
+        position: absolute;
+        top: calc(var(--portrait-width) * 1251 / 1333);
+        right: 0;
+        writing-mode: vertical-rl;
+        transform: translateY(-100%) rotate(180deg);
+        line-height: 1;
+        white-space: nowrap;
+    }
+}
+
 @media (max-width: 450px) {
+    .profile-portrait {
+        margin: 0 0 1.5rem;
+    }
+
     .profile-float {
         float: none;
         display: block;
         width: 65%;
-        margin: 0 auto 1.5rem;
+        margin: 0 auto;
         shape-outside: none;
+    }
+
+    .profile-copyright {
+        top: auto;
+        bottom: 0;
+        transform: rotate(180deg);
     }
 }
 

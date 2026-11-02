@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
+    <div class="container{% if page.page_class %} {{ page.page_class | escape }}{% endif %}">
         <header>
             <nav aria-label="Main navigation">
                 <a href="/" {% if page.url == "/" %}class="active" aria-current="page"{% endif %}><span>About</span></a>
@@ -24,6 +24,6 @@
             {{ content }}
         </main>
     </div>
-    <footer class="mobile-copyright">&copy; {{ site.title }}</footer>
+    {% unless page.page_class == 'about-page' %}<footer class="mobile-copyright">&copy; {{ site.title }}</footer>{% endunless %}
 </body>
 </html>
