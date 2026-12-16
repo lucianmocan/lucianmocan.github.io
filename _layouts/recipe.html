@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<article class="recipe">
+  <h1>{{ page.title | escape }}</h1>
+  <dl class="recipe-facts">
+    {% if page.servings %}<div><dt>Servings</dt><dd>{{ page.servings | escape }}</dd></div>{% endif %}
+    {% if page.cooking_time %}<div><dt>Total cooking time</dt><dd>{{ page.cooking_time | escape }}</dd></div>{% endif %}
+  </dl>
+  <details class="recipe-toc" hidden>
+    <summary>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M2 4h1m3 0h8M2 8h1m3 0h6M2 12h1m3 0h8"/>
+      </svg>
+      Jump to section
+    </summary>
+    <ul aria-label="Recipe sections"></ul>
+  </details>
+  {{ content }}
+</article>
+<script src="{{ '/assets/js/recipe-toc.js' | relative_url }}" defer></script>

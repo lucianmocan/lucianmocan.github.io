@@ -25,8 +25,17 @@ defaults:
     values:
       layout: "project"
 
+  - scope:
+      path: ""
+      type: "recipes"
+    values:
+      layout: "recipe"
+
 # Collections
 collections:
+  recipes:
+    output: true
+    permalink: /recipes/:name/
   songs:
     output: true
     permalink: /songs/:title/

@@ -978,3 +978,109 @@ a:hover {
     display: none;
   }
 }
+.recipe {
+  text-align: left;
+}
+.recipe h1 {
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
+  line-height: 1.15;
+  text-wrap: balance;
+  margin: 0 0 1.25rem;
+}
+.recipe h2 {
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+}
+.recipe li + li {
+  margin-top: 0.25rem;
+}
+.recipe ol > li::marker {
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+.recipe blockquote {
+  background: var(--accent-bg);
+  margin: 1rem 0;
+  padding: 0.6rem 1rem;
+}
+.recipe blockquote p:last-child {
+  margin-bottom: 0;
+}
+.recipe table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.recipe th, .recipe td {
+  border-bottom: 1px solid var(--rule);
+  padding: 0.5rem;
+  vertical-align: top;
+}
+
+.recipe-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 0;
+}
+.recipe-facts dt {
+  font-size: 0.85rem;
+}
+.recipe-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.recipe-toc {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.recipe-toc summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  list-style: none;
+  color: var(--accent-dark);
+  cursor: pointer;
+  font-weight: 600;
+}
+.recipe-toc summary::-webkit-details-marker {
+  display: none;
+}
+.recipe-toc ul {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+.recipe-toc li {
+  padding-left: 0.85rem;
+}
+.recipe-toc a {
+  display: block;
+  padding-block: 0.15rem;
+}
+.recipe-toc .recipe-toc-section {
+  padding-left: 0;
+  font-weight: 600;
+}
+.recipe-toc .recipe-toc-section:not(:first-child) {
+  margin-top: 0.65rem;
+}
+@media (min-width: 72rem) {
+  .recipe-toc {
+    position: fixed;
+    top: 2rem;
+    left: calc(50% + 310px);
+    width: 15rem;
+    max-height: calc(100vh - 4rem);
+    margin: 0;
+    padding-left: 1rem;
+    border-left: 1px solid var(--rule);
+    overflow-y: auto;
+  }
+}
+@media print {
+  .recipe-toc {
+    display: none;
+  }
+}
