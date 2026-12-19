@@ -99,3 +99,29 @@
 
     @media print { display: none; }
 }
+
+.recipe-filters:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-bottom: 0.85rem;
+
+    button {
+        padding: 0.2rem 0;
+        border: 0;
+        background: transparent;
+        color: var(--accent);
+        font: inherit;
+        font-size: 1.05rem;
+        cursor: pointer;
+    }
+
+    button:hover, button:focus-visible, button[aria-pressed="true"] {
+        background-color: var(--accent-bg);
+        color: var(--accent-dark);
+        text-decoration: underline;
+        text-underline-offset: 0.3em;
+    }
+
+    button[aria-pressed="true"] { font-weight: 600; }
+}

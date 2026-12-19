@@ -1084,3 +1084,28 @@ a:hover {
     display: none;
   }
 }
+
+.recipe-filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.85rem;
+}
+.recipe-filters:not([hidden]) button {
+  padding: 0.2rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+.recipe-filters:not([hidden]) button:hover, .recipe-filters:not([hidden]) button:focus-visible, .recipe-filters:not([hidden]) button[aria-pressed=true] {
+  background-color: var(--accent-bg);
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.recipe-filters:not([hidden]) button[aria-pressed=true] {
+  font-weight: 600;
+}

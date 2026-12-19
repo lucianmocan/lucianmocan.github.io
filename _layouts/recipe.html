@@ -4,6 +4,7 @@ layout: default
 <article class="recipe">
   <h1>{{ page.title | escape }}</h1>
   <dl class="recipe-facts">
+    {% if page.yield %}<div><dt>Yield</dt><dd>{{ page.yield | escape }}</dd></div>{% endif %}
     {% if page.servings %}<div><dt>Servings</dt><dd>{{ page.servings | escape }}</dd></div>{% endif %}
     {% if page.cooking_time %}<div><dt>Total cooking time</dt><dd>{{ page.cooking_time | escape }}</dd></div>{% endif %}
   </dl>

@@ -1,5 +1,6 @@
 ---
 title: Creamy beef noodle soup with crispy garlic potatoes, spinach and eggs
+categories: [Soups]
 servings: 7
 cooking_time: 45–55 minutes
 ---
